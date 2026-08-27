@@ -1,0 +1,291 @@
+/* =========================================================
+   HRMS — Warm Minimal Theme (black + beige)
+   Loaded AFTER bootstrap.min.css so these rules win.
+   ========================================================= */
+
+:root{
+    --ink:        #1e1a15;
+    --ink-soft:   #3a332a;
+    --paper:      #faf6ef;
+    --card:       #ffffff;
+    --sand:       #f1e9d8;
+    --sand-dark:  #e3d5b8;
+    --border:     #e7ddc9;
+    --muted:      #7c7264;
+
+    --tan:        #b08a54;
+    --tan-dark:   #8c6a3c;
+    --tan-soft:   #f4e9d6;
+
+    --admin:      #1e1a15;
+    --admin-dark: #35291a;
+    --admin-soft: #ece3d3;
+
+    --user:       #b08a54;
+    --user-dark:  #8c6a3c;
+    --user-soft:  #f4e9d6;
+
+    --danger:     #a8433a;
+    --danger-soft:#f6e3e0;
+    --success:    #4f7a52;
+    --success-soft:#e6efe1;
+    --warning:    #b98221;
+    --warning-soft:#f7ecd6;
+
+    --radius:     14px;
+    --radius-sm:  9px;
+    --shadow:     0 10px 28px rgba(30,26,21,.08);
+    --shadow-lg:  0 18px 45px rgba(30,26,21,.12);
+}
+
+*{ box-sizing:border-box; }
+
+body{
+    background:var(--paper) !important;
+    color:var(--ink);
+    font-family:"Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+    letter-spacing:.1px;
+}
+
+h1,h2,h3,h4,h5,h6{ color:var(--ink); font-weight:700; letter-spacing:-.2px; }
+.text-muted{ color:var(--muted) !important; }
+
+a{ color:var(--tan-dark); }
+a:hover{ color:var(--tan); }
+
+/* ---------- Layout ---------- */
+.wrapper{ display:flex; align-items:stretch; }
+.main-content{ flex:1; min-width:0; }
+.container{ max-width:1180px; }
+
+/* ---------- Navbar ---------- */
+.navbar{
+    background:var(--ink) !important;
+    padding:14px 24px;
+    box-shadow:0 2px 10px rgba(0,0,0,.15);
+}
+.navbar .navbar-brand{
+    font-weight:700;
+    letter-spacing:.3px;
+    color:var(--paper) !important;
+}
+.navbar .navbar-brand::before{
+    content:"◆";
+    color:var(--tan);
+    margin-right:10px;
+    font-size:.8em;
+}
+.navbar .dropdown-toggle::after{ color:var(--paper); }
+.navbar .text-white{ color:var(--paper) !important; font-weight:500; }
+
+.role-pill{
+    display:inline-block;
+    font-size:.68rem;
+    font-weight:700;
+    letter-spacing:.6px;
+    text-transform:uppercase;
+    padding:2px 9px;
+    border-radius:20px;
+    background:var(--tan);
+    color:var(--ink);
+    margin-left:8px;
+    vertical-align:middle;
+}
+
+.profile-icon{
+    width:38px !important;
+    height:38px !important;
+    border-radius:50% !important;
+    background:var(--tan-soft) !important;
+    color:var(--ink) !important;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.2rem !important;
+    border:2px solid var(--tan);
+}
+
+.dropdown-menu{
+    border:1px solid var(--border);
+    border-radius:var(--radius-sm);
+    box-shadow:var(--shadow-lg);
+    padding:8px;
+}
+.dropdown-menu .dropdown-item{
+    border-radius:8px;
+    padding:9px 12px;
+    color:var(--ink-soft);
+}
+.dropdown-menu .dropdown-item:hover,
+.dropdown-menu .dropdown-item:focus{
+    background:var(--tan-soft) !important;
+    color:var(--ink) !important;
+}
+.dropdown-menu .dropdown-item.text-danger:hover{
+    background:var(--danger-soft) !important;
+    color:var(--danger) !important;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar{
+    width:260px;
+    min-height:calc(100vh - 64px);
+    background:var(--card) !important;
+    border-right:1px solid var(--border) !important;
+    padding:20px 12px;
+}
+.sidebar .nav-link{
+    color:var(--ink-soft) !important;
+    padding:10px 16px;
+    border-radius:10px;
+    margin:2px 4px;
+    font-weight:500;
+    font-size:.94rem;
+    transition:background .15s ease, color .15s ease;
+}
+.sidebar .nav-link i{ color:var(--tan-dark); }
+.sidebar .nav-link:hover{
+    background:var(--tan-soft) !important;
+    color:var(--ink) !important;
+}
+.sidebar .nav-link.active{
+    background:var(--ink) !important;
+    color:var(--paper) !important;
+}
+.sidebar .nav-link.active i{ color:var(--tan); }
+.sidebar .nav-link.sub-link{
+    padding-left:38px;
+    font-size:.88rem;
+    color:var(--muted) !important;
+}
+.sidebar .nav-link.sub-link.active,
+.sidebar .nav-link.sub-link:hover{
+    color:var(--ink) !important;
+}
+
+/* ---------- Cards ---------- */
+.card{
+    border-radius:var(--radius) !important;
+    border:1px solid var(--border) !important;
+    box-shadow:var(--shadow);
+    background:var(--card);
+}
+.shadow-lg{ box-shadow:var(--shadow-lg) !important; }
+
+/* ---------- Buttons (re-skin bootstrap primary/success -> admin/user) ---------- */
+.btn{ border-radius:10px; font-weight:600; padding:9px 18px; }
+
+.btn-primary, .btn-primary:hover, .btn-primary:focus{
+    background:var(--admin) !important;
+    border-color:var(--admin) !important;
+    color:var(--paper) !important;
+}
+.btn-outline-primary{
+    color:var(--admin) !important;
+    border-color:var(--admin) !important;
+}
+.btn-outline-primary:hover{
+    background:var(--admin) !important;
+    color:var(--paper) !important;
+}
+
+.btn-success, .btn-success:hover, .btn-success:focus{
+    background:var(--user) !important;
+    border-color:var(--user) !important;
+    color:#fff !important;
+}
+.btn-outline-success{
+    color:var(--user-dark) !important;
+    border-color:var(--user) !important;
+}
+.btn-outline-success:hover{
+    background:var(--user) !important;
+    color:#fff !important;
+}
+
+.btn-outline-danger{ color:var(--danger) !important; border-color:var(--danger) !important; }
+.btn-outline-danger:hover{ background:var(--danger) !important; color:#fff !important; }
+
+.btn-login{
+    background:var(--ink) !important;
+    color:var(--paper) !important;
+    border:none;
+}
+.btn-login:hover{ background:var(--admin-dark) !important; }
+
+/* ---------- Text / bg utility recolor ---------- */
+.text-primary{ color:var(--admin) !important; }
+.text-success{ color:var(--user-dark) !important; }
+.bg-primary{ background:var(--admin) !important; }
+.bg-success{ background:var(--user) !important; }
+
+/* ---------- Alerts ---------- */
+.alert{ border-radius:var(--radius-sm); border:1px solid transparent; font-weight:500; }
+.alert-success{ background:var(--success-soft); color:var(--success); border-color:#d7e6d2; }
+.alert-danger{ background:var(--danger-soft); color:var(--danger); border-color:#efcfc9; }
+.alert-warning{ background:var(--warning-soft); color:var(--warning); border-color:#eeddb2; }
+.alert-info{ background:var(--tan-soft); color:var(--ink-soft); border-color:var(--border); }
+
+/* ---------- Forms ---------- */
+.form-control, .form-select{
+    border-radius:9px;
+    border:1px solid var(--border);
+    padding:10px 12px;
+    background:#fffdf9;
+}
+.form-control:focus, .form-select:focus{
+    border-color:var(--tan);
+    box-shadow:0 0 0 .2rem rgba(176,138,84,.18);
+}
+.form-label{ font-weight:600; color:var(--ink-soft); font-size:.9rem; }
+
+/* ---------- Tables ---------- */
+.table{ color:var(--ink-soft); vertical-align:middle; }
+.table thead.table-light, .table thead{
+    background:var(--sand) !important;
+    color:var(--ink);
+}
+.table > :not(caption) > * > *{ border-bottom-color:var(--border); }
+.table-hover>tbody>tr:hover>*{ background:var(--tan-soft); }
+
+/* ---------- Badges ---------- */
+.badge{ font-weight:600; border-radius:20px; padding:5px 11px; }
+.badge-role{
+    background:var(--tan) !important;
+    color:var(--ink) !important;
+}
+.badge-present{ background:var(--success) !important; }
+.badge-absent{ background:var(--danger) !important; }
+
+/* ---------- Misc reusable accents ---------- */
+.welcome-icon, .lock-icon, .profile-avatar-large{
+    background:linear-gradient(135deg, var(--tan), var(--tan-dark)) !important;
+    color:#fff !important;
+}
+.welcome-msg{
+    background:var(--tan-soft) !important;
+    border:1px solid var(--border) !important;
+    color:var(--ink-soft) !important;
+}
+.summary-card{
+    background:var(--card);
+    border-radius:var(--radius-sm);
+    padding:18px;
+    text-align:center;
+    border:1px solid var(--border);
+}
+.summary-card h3{ color:var(--ink); font-weight:700; margin-bottom:0; }
+
+/* ---------- Scrollbar polish ---------- */
+::-webkit-scrollbar{ width:10px; height:10px; }
+::-webkit-scrollbar-thumb{ background:var(--sand-dark); border-radius:10px; }
+::-webkit-scrollbar-track{ background:var(--paper); }
+
+/* ---------- Small helpers ---------- */
+.page-heading{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:22px;
+}
+.page-heading i{ color:var(--tan-dark); font-size:1.3rem; }
